@@ -2,6 +2,8 @@
 
 # Preflight review record
 
+> 2026-12-22 から、このリポジトリでは repo-preflight と AI Ratchet Gate を使っていません。以下は当時の記録です。
+
 ## 検査対象
 
 - repository: `nexus-ai-2045/quiet-orchestrator-japan`

@@ -34,7 +34,7 @@ state schema v2の移行用校正snapshotは`SCHEMA_V2_REPRESENTATIVE_CALIBRATIO
 
 - unit testで同一seed・状態・施策から同一結果になることを確認する。
 - UIで投資前delta、投資後before/after、危機寄与を逆引きできる。
-- repo-preflightで公開差分のsecret候補・個人pathを検査する。
+- 公開差分にsecret候補・個人pathが無いことを確認する。
 
 ## 代表接続の初期状態
 

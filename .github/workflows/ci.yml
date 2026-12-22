@@ -56,3 +56,11 @@ jobs:
 
       - name: Audit dependencies
         run: npm audit --audit-level=high
+
+  # main の必須チェック名。このワークフローのジョブが全部成功した時だけ成功にする。
+  all-green:
+    if: always()
+    needs: [validate]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.validate.result }}" = success

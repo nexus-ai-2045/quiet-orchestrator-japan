@@ -23,13 +23,15 @@ READMEの下限であるNode.js 20で実行した。この記録は上記環境�
 
 | コマンド | 結果 |
 |---|---|
-| `npm test` | 160件pass |
+| `npm test` | 157件pass |
 | `npm run build` | Vite production build pass |
 | `npm run test:sites` | 4件pass |
 | `npm audit --audit-level=high` | 0 vulnerabilities |
 | `ai-ratchet-gate` | 現存0件、新規0件 |
 
-160件にはM2全20接続校正、M3全18主体制約、M4の120ターン決定論危機再生、M5のA〜E・5 seed比較、係数感度・反転条件、baseline制約説明のdrift検知と、`meta-security-run-bundle/v1`境界を含む。5 seedは真因・訂正時点・不可逆行動時点・障害区間が異なり、結果は単一scoreではなく訂正・協調・不可逆性・市民影響・代替経路の軸ごとに比較する。日本除去試験は2045年だけ実行し、それ以前はpendingとして証拠化する。
+`npm test` の件数だけは2026-12-22の再測定値である。repo-preflightの結果を検査する試験を外し、SHAの省略形を確かめる1件を残した（上記content HEADでは160件）。
+
+157件にはM2全20接続校正、M3全18主体制約、M4の120ターン決定論危機再生、M5のA〜E・5 seed比較、係数感度・反転条件、baseline制約説明のdrift検知と、`meta-security-run-bundle/v1`境界を含む。5 seedは真因・訂正時点・不可逆行動時点・障害区間が異なり、結果は単一scoreではなく訂正・協調・不可逆性・市民影響・代替経路の軸ごとに比較する。日本除去試験は2045年だけ実行し、それ以前はpendingとして証拠化する。
 
 ### M1.5 ローカルPDCA実測
 
