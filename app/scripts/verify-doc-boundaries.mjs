@@ -3,7 +3,6 @@ import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { isIdentifyingGitShaPrefix, parseCompletedPreflightEvidence } from "./preflight-row-gate.mjs";
 import {
   assertAdrIndex,
   assertCrisisPhaseNamesNotDuplicated,
@@ -11,6 +10,7 @@ import {
   assertHistoricalEvidenceNote,
   assertReadmeImplementationTree,
   extractRecordedResultsHead,
+  isIdentifyingGitShaPrefix,
 } from "./doc-boundary-checks.mjs";
 
 const scriptDirectory = resolve(fileURLToPath(new URL(".", import.meta.url)));
@@ -313,11 +313,6 @@ const historicalEvidenceRows = [
 for (const [name, content, pattern] of historicalEvidenceRows) {
   if (!pattern.test(content)) throw new Error(`${name} must classify inherited evidence as historical`);
 }
-
-if (!/^\| repo-preflight target diff \| pass \| machine-readable result v1 \|$/m.test(preflight)) {
-  throw new Error("PREFLIGHT.md repo-preflight summary row must point to machine-readable result v1");
-}
-parseCompletedPreflightEvidence(preflight);
 
 const preflightBranch = preflight.match(/^- branch: `([^`]+)`$/m)?.[1];
 const publicReadyBranch = publicReady.match(/^- 準備branch: `([^`]+)`$/m)?.[1];

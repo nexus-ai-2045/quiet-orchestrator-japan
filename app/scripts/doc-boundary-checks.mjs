@@ -6,7 +6,6 @@
  * 無い状態だと、gate が緩む方向の変更を誰も止められない。
  *
  * IO (readFile / readdir / spawnSync) は呼び出し側に残し、ここは文字列と配列だけを扱う。
- * 同じ形式の先例は preflight-row-gate.mjs。
  */
 
 export const DRAWER_EVIDENCE_GATES = Object.freeze([
@@ -18,6 +17,11 @@ export const DRAWER_EVIDENCE_GATES = Object.freeze([
 ]);
 
 const SHA_IN_OBSERVATION = /`([0-9a-f]{7,40})`/;
+
+/** 記録に使うGit SHAの省略形は、特定できる長さ (7-40桁の16進) を要求する。 */
+export function isIdentifyingGitShaPrefix(value) {
+  return typeof value === "string" && /^[0-9a-f]{7,40}$/.test(value);
+}
 
 /**
  * RESULTS.md が記録する機械検証対象 content HEAD を取り出す。

@@ -33,7 +33,6 @@
 - `CONTRIBUTING.md`
 - `LICENSE`
 - `PREFLIGHT.md`（検査対象HEADを記録して後続commitで追加）
-- `.ai-ratchet-gate/baseline.txt`（人間確認済みの0件をbaseline化）
 
 ## 除外境界
 
@@ -57,7 +56,7 @@
 | LICENSE / NOTICE | ready-for-review | MITと第三者原典の非再配布境界を確認する |
 | SECURITY / threat model | pass-local / pass-remote | secret scanning、push protection、vulnerability alerts、Private Vulnerability Reportingを有効化してread-back済み |
 | CI / repository設定 | pass-main / pending-current-branch | PR #5・#4・#2・#3はmerge済み。現在branchはpush後に同一HEADのvalidate / CodeQLを確認する |
-| repo-preflight | pending-current-branch-final | 現在branchのsecret、個人path、公開名義、CI設定をpush前の最終HEADで再確認する |
+| 秘密情報・名義の確認 | pending-current-branch-final | 現在branchのsecret、個人path、公開名義、CI設定をpush前の最終HEADで再確認する（repo-preflightは2026-12-22から使わない） |
 | ai-ratchet-gate | pass-local | baseline 0件、現存0件、新規0件 |
 | 人間目視review | pending-current-branch | PR #5はmerge済み。現在branchはPR作成後に同一HEAD reviewと公開差分を確認する |
 
