@@ -7,6 +7,7 @@ import {
   assertHistoricalEvidenceNote,
   assertReadmeImplementationTree,
   extractRecordedResultsHead,
+  isIdentifyingGitShaPrefix,
 } from "../scripts/doc-boundary-checks.mjs";
 
 const HEAD = "92f795fddd92f153b191a7fd9c45521bb9bbe523";
@@ -126,4 +127,11 @@ test("CRISIS_PHASESを読めなければ落ちる", () => {
     () => assertCrisisPhaseNamesNotDuplicated("export const NOTHING = [];", []),
     /must declare CRISIS_PHASES names/,
   );
+});
+
+test("Git provenance rejects non-identifying SHA prefixes", () => {
+  assert.equal(isIdentifyingGitShaPrefix("959f3f8"), true);
+  assert.equal(isIdentifyingGitShaPrefix("959f3f85368a45c88212554bf091cff1380701f1"), true);
+  assert.equal(isIdentifyingGitShaPrefix("9"), false);
+  assert.equal(isIdentifyingGitShaPrefix("not-a-sha"), false);
 });
